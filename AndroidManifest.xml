@@ -23,5 +23,10 @@
             android:name=".signal.SignalIconsActivity"
             android:label="@string/themeinstaller_signal_title"
             android:exported="false" />
+
+        <activity
+            android:name=".wifi.WifiIconsActivity"
+            android:label="@string/themeinstaller_wifi_title"
+            android:exported="false" />
     </application>
 </manifest>
