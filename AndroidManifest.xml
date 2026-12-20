@@ -19,5 +19,9 @@
         android:theme="@style/Theme.SubSettingsBase">
 
         <!-- Opened from Altair Settings, which shares the system uid. -->
+        <activity
+            android:name=".signal.SignalIconsActivity"
+            android:label="@string/themeinstaller_signal_title"
+            android:exported="false" />
     </application>
 </manifest>
