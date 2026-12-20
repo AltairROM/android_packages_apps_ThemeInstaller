@@ -28,5 +28,10 @@
             android:name=".wifi.WifiIconsActivity"
             android:label="@string/themeinstaller_wifi_title"
             android:exported="false" />
+
+        <activity
+            android:name=".battery.BatteryStylesActivity"
+            android:label="@string/themeinstaller_battery_title"
+            android:exported="false" />
     </application>
 </manifest>
