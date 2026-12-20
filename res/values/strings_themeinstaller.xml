@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: crDroid Android Project
+    SPDX-FileCopyrightText: Altair ROM Project
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <!-- Common -->
+    <string name="themeinstaller_download_only">Download, install later</string>
+    <string name="themeinstaller_download_done">%1$s downloaded</string>
+    <string name="themeinstaller_download_deleted">%1$s deleted</string>
+    <string name="themeinstaller_download_size">Download · %1$s</string>
+    <string name="themeinstaller_downloaded_size">Downloaded · %1$s</string>
+    <string name="themeinstaller_applying">Applying %1$s…</string>
+    <string name="themeinstaller_installing">Installing %1$s…</string>
+    <string name="themeinstaller_apply_restart_later">Apply, restart later</string>
+    <string name="themeinstaller_apply_reboot_now">Apply and reboot</string>
+    <string name="themeinstaller_apply_reboot_later">Apply, reboot later</string>
+    <string name="themeinstaller_apply_restart_systemui_now">Apply and restart SystemUI</string>
+    <string name="themeinstaller_apply_restart_now">Apply and restart</string>
+    <string name="themeinstaller_install_reboot_now">Install and reboot</string>
+    <string name="themeinstaller_install_reboot_later">Install, reboot later</string>
+    <string name="themeinstaller_install_restart_now">Install and restart</string>
+    <string name="themeinstaller_install_restart_later">Install, restart later</string>
+    <string name="themeinstaller_remove_restart_now">Remove and restart</string>
+    <string name="themeinstaller_remove_restart_later">Remove, restart later</string>
+    <string name="themeinstaller_pending_reboot_title">Reboot to finish</string>
+    <string name="themeinstaller_pending_reboot_body">%1$s is set. Some apps keep the previous style until you reboot.</string>
+    <string name="themeinstaller_pending_systemui_title">Restart SystemUI to finish</string>
+    <string name="themeinstaller_on_device_section">On this device</string>
+    <string name="themeinstaller_available_section">Available to download</string>
+    <string name="themeinstaller_all_installed">Every style from the theme repository is already on this device.</string>
+    <string name="themeinstaller_downloading">Downloading %1$s…</string>
+    <string name="themeinstaller_removing">Removing %1$s…</string>
+    <string name="themeinstaller_update_available">Update available</string>
+    <string name="themeinstaller_install_message">The style stays installed on the device, so you can switch back to it any time without downloading it again.</string>
+    <string name="themeinstaller_install_apply">Install and apply</string>
+    <string name="themeinstaller_install_only">Install, apply later</string>
+    <string name="themeinstaller_remove_title">Remove %1$s?</string>
+    <string name="themeinstaller_remove_message">This uninstalls the style. If it is in use, the default comes back. You can download it again at any time.</string>
+    <string name="themeinstaller_download_failed">Couldn\'t download this style. Check your connection and try again.</string>
+    <string name="themeinstaller_install_failed">Couldn\'t install this style.</string>
+    <string name="themeinstaller_apply_failed">Couldn\'t apply this style.</string>
+    <string name="themeinstaller_remove_failed">Couldn\'t remove this style.</string>
+    <string name="themeinstaller_catalog_error">Couldn\'t load the styles. Check your connection.</string>
+    <string name="themeinstaller_play_animation">Play animation</string>
+</resources>
