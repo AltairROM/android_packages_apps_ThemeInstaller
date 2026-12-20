@@ -106,10 +106,10 @@ private fun OverlayStyleScreen(vm: OverlayStyleViewModel) {
             BusyBanner(
                 text = stringResource(
                     when (busy) {
-                        is OverlayBusy.Downloading -> R.string.themestore_downloading
-                        is OverlayBusy.Installing -> R.string.themestore_installing
-                        is OverlayBusy.Removing -> R.string.themestore_removing
-                        else -> R.string.themestore_applying
+                        is OverlayBusy.Downloading -> R.string.themeinstaller_downloading
+                        is OverlayBusy.Installing -> R.string.themeinstaller_installing
+                        is OverlayBusy.Removing -> R.string.themeinstaller_removing
+                        else -> R.string.themeinstaller_applying
                     },
                     busyLabel.orEmpty(),
                 ),
@@ -132,7 +132,7 @@ private fun OverlayStyleScreen(vm: OverlayStyleViewModel) {
         }
 
         Spacer(Modifier.height(24.dp))
-        SectionLabel(stringResource(R.string.themestore_on_device_section))
+        SectionLabel(stringResource(R.string.themeinstaller_on_device_section))
         StyleGrid(
             options = vm.installed,
             applied = vm.applied,
@@ -143,7 +143,7 @@ private fun OverlayStyleScreen(vm: OverlayStyleViewModel) {
         )
 
         Spacer(Modifier.height(24.dp))
-        SectionLabel(stringResource(R.string.themestore_available_section))
+        SectionLabel(stringResource(R.string.themeinstaller_available_section))
         when {
             vm.loading && vm.available.isEmpty() -> LoadingBox(Modifier.padding(vertical = 48.dp))
             vm.catalogFailed -> CatalogErrorCard(
@@ -151,7 +151,7 @@ private fun OverlayStyleScreen(vm: OverlayStyleViewModel) {
                 onRetry = { vm.refresh(reloadCatalog = true) },
             )
             vm.available.isEmpty() -> Text(
-                text = stringResource(R.string.themestore_all_installed),
+                text = stringResource(R.string.themeinstaller_all_installed),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -182,17 +182,17 @@ private fun OverlayDialogs(vm: OverlayStyleViewModel) {
             OverlayActionDialog(
                 title = option.label,
                 details = stringResource(
-                    if (option.downloaded) R.string.themestore_downloaded_size
-                    else R.string.themestore_download_size,
+                    if (option.downloaded) R.string.themeinstaller_downloaded_size
+                    else R.string.themeinstaller_download_size,
                     size,
                 ),
                 icons = option.icons,
-                message = stringResource(R.string.themestore_install_message),
-                primaryText = stringResource(R.string.themestore_install_apply),
+                message = stringResource(R.string.themeinstaller_install_message),
+                primaryText = stringResource(R.string.themeinstaller_install_apply),
                 onPrimary = { vm.install(option, apply = true) },
                 secondaryText = stringResource(
-                    if (option.downloaded) R.string.themestore_install_only
-                    else R.string.themestore_download_only,
+                    if (option.downloaded) R.string.themeinstaller_install_only
+                    else R.string.themeinstaller_download_only,
                 ),
                 onSecondary = {
                     if (option.downloaded) vm.install(option, apply = false) else vm.download(option)
@@ -207,8 +207,8 @@ private fun OverlayDialogs(vm: OverlayStyleViewModel) {
             )
         }
         is OverlayDialog.Remove -> ConfirmDialog(
-            title = stringResource(R.string.themestore_remove_title, dialog.option.label),
-            message = stringResource(R.string.themestore_remove_message),
+            title = stringResource(R.string.themeinstaller_remove_title, dialog.option.label),
+            message = stringResource(R.string.themeinstaller_remove_message),
             confirmText = stringResource(R.string.generic_remove),
             onConfirm = { vm.remove(dialog.option) },
             onDismiss = vm::dismissDialog,
@@ -389,7 +389,7 @@ private fun StyleCard(
     )
     val content = if (highlighted) scheme.onPrimaryContainer else scheme.onSurface
     val badge = when {
-        option.updatable -> stringResource(R.string.themestore_update_available)
+        option.updatable -> stringResource(R.string.themeinstaller_update_available)
         option.downloaded -> stringResource(R.string.generic_downloaded)
         !option.installed && option.entry != null ->
             Formatter.formatShortFileSize(LocalContext.current, option.entry.size)
@@ -493,7 +493,7 @@ private fun CatalogErrorCard(enabled: Boolean, onRetry: () -> Unit) {
             )
             Spacer(Modifier.width(12.dp))
             Text(
-                text = stringResource(R.string.themestore_catalog_error),
+                text = stringResource(R.string.themeinstaller_catalog_error),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f),

@@ -606,12 +606,12 @@ abstract class OverlayStyleViewModel(
         if (entry != null && (!option.installed || option.updatable)) {
             val sources = runCatching { repo.installSources(entry) }
                 .onFailure { Log.w(TAG, "Download of ${entry.id} failed", it) }
-                .getOrNull() ?: return R.string.themestore_download_failed
-            if (!repo.install(sources)) return R.string.themestore_install_failed
+                .getOrNull() ?: return R.string.themeinstaller_download_failed
+            if (!repo.install(sources)) return R.string.themeinstaller_install_failed
             repo.deleteDownload(entry)
         }
         if (!apply) return null
-        return if (repo.apply(option.key)) null else R.string.themestore_apply_failed
+        return if (repo.apply(option.key)) null else R.string.themeinstaller_apply_failed
     }
 
     internal fun download(option: OverlayOption) {
@@ -626,10 +626,10 @@ abstract class OverlayStyleViewModel(
                     .isSuccess
             }
             if (ok) {
-                Toast.makeText(app, app.getString(R.string.themestore_download_done,
+                Toast.makeText(app, app.getString(R.string.themeinstaller_download_done,
                     option.label), Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(app, R.string.themestore_download_failed,
+                Toast.makeText(app, R.string.themeinstaller_download_failed,
                     Toast.LENGTH_SHORT).show()
             }
             busy = null
@@ -642,7 +642,7 @@ abstract class OverlayStyleViewModel(
         dialog = null
         viewModelScope.launch {
             withContext(Dispatchers.IO) { repo.deleteDownload(entry) }
-            Toast.makeText(app, app.getString(R.string.themestore_download_deleted,
+            Toast.makeText(app, app.getString(R.string.themeinstaller_download_deleted,
                 option.label), Toast.LENGTH_SHORT).show()
             rebuild()
         }
@@ -658,7 +658,7 @@ abstract class OverlayStyleViewModel(
                 repo.uninstall(option.key)
             }
             if (!ok) {
-                Toast.makeText(app, R.string.themestore_remove_failed, Toast.LENGTH_SHORT)
+                Toast.makeText(app, R.string.themeinstaller_remove_failed, Toast.LENGTH_SHORT)
                     .show()
             }
             previews.remove(INSTALLED_PREFIX + option.key)
