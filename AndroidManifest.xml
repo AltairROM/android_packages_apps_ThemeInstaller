@@ -34,5 +34,10 @@
             android:name=".battery.BatteryStylesActivity"
             android:label="@string/themeinstaller_battery_title"
             android:exported="false" />
+
+        <activity
+            android:name=".navbar.NavbarStylesActivity"
+            android:label="@string/themeinstaller_navbar_title"
+            android:exported="false" />
     </application>
 </manifest>

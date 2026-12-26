@@ -60,4 +60,9 @@
     <string name="themeinstaller_battery_title">Battery icon theme</string>
     <string name="themeinstaller_battery_current">Current battery icon</string>
     <string name="themeinstaller_battery_footer">Battery icon themes redraw the status bar battery icon. While one is applied, it replaces the battery style chosen in the status bar settings. They come from Altair ROM\'s theme repository: install one right away, or download it to install later without a connection. Touch and hold an installed theme to remove it.</string>
+
+    <!-- Navigation bar icons -->
+    <string name="themeinstaller_navbar_title">Navigation bar icon style</string>
+    <string name="themeinstaller_navbar_current">Current navigation bar icons</string>
+    <string name="themeinstaller_navbar_footer">Navigation bar icon styles change the button icons in the 3-button navigation bar. They come from Altair ROM\'s theme repository: install one right away, or download it to install later without a connection. Touch and hold an installed style to remove it.</string>
 </resources>
